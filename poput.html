@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>LanGame Settings</title>
+  <link rel="stylesheet" href="poput.css">
+</head>
+<body>
+  <div class="header">
+    <img src="https://play-lh.googleusercontent.com/kwghpGvGkt6EGyHGcafQyiiGf1DdgKBpj7ZKxrtqb53doJUfsZsW9kInImeNF4n2XIpf=w240-h480-rw" width="44" height="44">
+    <span class="logo"><span class="red">Lan</span><span class="white">Game</span> <span class="gray">Settings</span></span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="bg">Фон</button>
+    <button class="tab" data-tab="topbar">Строка</button>
+    <button class="tab" data-tab="bottom">Баннер ↓</button>
+    <button class="tab" data-tab="idle">Баннер ⏸</button>
+    <button class="tab" data-tab="seats">ПК 🖥</button>
+  </div>
+
+  <!-- ===== ФОН ===== -->
+  <div id="tab-bg" class="tab-content active">
+    <div class="section-title">Тип фона</div>
+    <div class="radio-group">
+      <label><input type="radio" name="bgType" value="animated" checked> Анимированный градиент</label>
+      <label><input type="radio" name="bgType" value="gradient"> Статичный градиент</label>
+      <label><input type="radio" name="bgType" value="image"> Изображение</label>
+    </div>
+
+    <div id="bgGradientOpts">
+      <div class="section-title" style="margin-top:10px">Цвета градиента</div>
+      <div class="color-row">
+        <div class="color-item"><label>Цвет 1</label><input type="color" id="bgColor1" value="#100038"></div>
+        <div class="color-item"><label>Цвет 2</label><input type="color" id="bgColor2" value="#000000"></div>
+        <div class="color-item"><label>Цвет 3</label><input type="color" id="bgColor3" value="#5b0000"></div>
+      </div>
+      <div class="section-title" style="margin-top:8px">Угол (°)</div>
+      <div class="slider-row">
+        <input type="range" id="bgAngle" min="0" max="360" value="288" class="slider">
+        <span id="bgAngleVal" class="slider-val">288°</span>
+      </div>
+    </div>
+
+    <div id="bgImageOpts" style="display:none">
+      <div class="section-title" style="margin-top:10px">Изображение фона</div>
+      <!-- переиспользуем компонент загрузки -->
+      <div id="bgImagePicker" class="single-picker">
+        <div id="bgImagePreview" class="single-preview" style="display:none">
+          <img id="bgImagePreviewImg" src="">
+          <button id="bgImageClear" class="btn-clear-img">✕</button>
+        </div>
+        <div id="bgImageEmpty" class="picker-empty">
+          <input id="bgImageUrlInput" type="text" class="text-input" placeholder="https://example.com/bg.jpg">
+          <div class="pick-or">или</div>
+          <label class="btn-upload"><input type="file" id="bgImageFile" accept="image/*" style="display:none"> 📁 Загрузить файл</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="save-row" style="margin-top:14px">
+      <button id="saveBg" class="btn-save">Сохранить</button>
+      <span id="bgMsg" class="msg"></span>
+    </div>
+  </div>
+
+  <!-- ===== ВЕРХНЯЯ СТРОКА ===== -->
+  <div id="tab-topbar" class="tab-content">
+    <div class="section-title">Текст</div>
+    <input id="topText" type="text" class="text-input" placeholder="Добро пожаловать" value="Добро пожаловать">
+
+    <div class="section-title" style="margin-top:10px">Выравнивание текста</div>
+    <div class="radio-group horiz">
+      <label><input type="radio" name="topAlign" value="left"> Слева</label>
+      <label><input type="radio" name="topAlign" value="center" checked> По центру</label>
+      <label><input type="radio" name="topAlign" value="right"> Справа</label>
+    </div>
+
+    <div class="two-col" style="margin-top:10px">
+      <div>
+        <div class="section-title">Размер шрифта (px)</div>
+        <input id="topFontSize" type="number" min="8" max="72" value="16" class="num-input" style="width:100%">
+      </div>
+      <div>
+        <div class="section-title">Высота строки (px)</div>
+        <input id="topHeight" type="number" min="20" max="200" value="40" class="num-input" style="width:100%">
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:10px">Позиция по горизонтали (X %)</div>
+    <div class="slider-row">
+      <input type="range" id="topPosX" min="0" max="100" value="0" class="slider">
+      <span id="topPosXVal" class="slider-val">0%</span>
+    </div>
+
+    <div class="section-title" style="margin-top:6px">Позиция по вертикали (Y %)</div>
+    <div class="slider-row">
+      <input type="range" id="topPosY" min="0" max="95" value="0" class="slider">
+      <span id="topPosYVal" class="slider-val">0%</span>
+    </div>
+
+    <div class="section-title" style="margin-top:6px">Ширина фона (%)</div>
+    <div class="slider-row">
+      <input type="range" id="topWidth" min="10" max="100" value="100" class="slider">
+      <span id="topWidthVal" class="slider-val">100%</span>
+    </div>
+
+    <div class="section-title" style="margin-top:10px">Цвета</div>
+    <div class="color-row">
+      <div class="color-item"><label>Текст</label><input type="color" id="topFontColor" value="#ffffff"></div>
+      <div class="color-item"><label>Фон</label><input type="color" id="topBgColor" value="#000000"></div>
+      <div class="color-item wide">
+        <label>Прозрачность фона</label>
+        <div class="slider-row">
+          <input type="range" id="topBgOpacity" min="0" max="100" value="44" class="slider">
+          <span id="topBgOpacityVal" class="slider-val">44%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Превью: имитирует экран -->
+    <div class="section-title" style="margin-top:10px">Превью</div>
+    <div id="topPreviewScreen">
+      <div id="topPreviewBar"><span id="topPreviewText">Добро пожаловать</span></div>
+    </div>
+
+    <div class="save-row" style="margin-top:10px">
+      <button id="saveTop" class="btn-save">Сохранить</button>
+      <span id="topMsg" class="msg"></span>
+    </div>
+  </div>
+
+  <!-- ===== НИЖНИЙ БАННЕР ===== -->
+  <div id="tab-bottom" class="tab-content">
+    <div class="section-title">Изображения нижнего баннера</div>
+    <div class="hint">При нескольких — карусель. Можно добавить URL или загрузить файл.</div>
+    <div id="bottomList" class="banner-list"></div>
+    <div class="add-block">
+      <div class="add-row">
+        <input id="bottomInput" type="text" placeholder="https://example.com/image.png">
+        <button id="bottomAdd" class="btn-add" title="Добавить URL">+</button>
+      </div>
+      <label class="btn-upload-list"><input type="file" id="bottomFile" accept="image/*" multiple style="display:none"> 📁 Добавить файл(ы)</label>
+    </div>
+    <div class="section-title" style="margin-top:10px">Интервал смены (сек)</div>
+    <input id="bottomInterval" type="number" min="1" max="600" value="5" class="num-input">
+    <div class="save-row" style="margin-top:10px">
+      <button id="saveBottom" class="btn-save">Сохранить</button>
+      <span id="bottomMsg" class="msg"></span>
+    </div>
+  </div>
+
+  <!-- ===== БАННЕР БЕЗДЕЙСТВИЯ ===== -->
+  <div id="tab-idle" class="tab-content">
+    <div class="section-title">Изображения баннера бездействия</div>
+    <div class="hint">Появляется во весь экран. При нескольких — карусель.</div>
+    <div id="idleList" class="banner-list"></div>
+    <div class="add-block">
+      <div class="add-row">
+        <input id="idleInput" type="text" placeholder="https://example.com/banner.png">
+        <button id="idleAdd" class="btn-add" title="Добавить URL">+</button>
+      </div>
+      <label class="btn-upload-list"><input type="file" id="idleFile" accept="image/*" multiple style="display:none"> 📁 Добавить файл(ы)</label>
+    </div>
+    <div class="two-col" style="margin-top:10px">
+      <div>
+        <div class="section-title">Бездействие (сек)</div>
+        <input id="idleDelay" type="number" min="5" max="3600" value="30" class="num-input">
+      </div>
+      <div>
+        <div class="section-title">Смена слайда (сек)</div>
+        <input id="idleSlideInterval" type="number" min="1" max="60" value="4" class="num-input">
+      </div>
+    </div>
+    <div class="save-row" style="margin-top:10px">
+      <button id="saveIdle" class="btn-save">Сохранить</button>
+      <span id="idleMsg" class="msg"></span>
+    </div>
+  </div>
+
+  <!-- ===== ЦВЕТА ПК ===== -->
+  <div id="tab-seats" class="tab-content">
+    <div class="section-title">Свободный ПК</div>
+    <div class="hint">Цвет фона и контура свободного места на схеме.</div>
+    <div class="color-row">
+      <div class="color-item">
+        <label>Фон (яркий)</label>
+        <input type="color" id="seatFreeBg" value="#00e600">
+      </div>
+      <div class="color-item">
+        <label>Фон (тёмный)</label>
+        <input type="color" id="seatFree" value="#298f21">
+      </div>
+      <div class="color-item">
+        <label>Рамка</label>
+        <input type="color" id="seatBorder" value="#616161">
+      </div>
+    </div>
+
+    <div class="seat-preview-row">
+      <div class="seat-demo" id="seatFreeDemo">Свободно</div>
+    </div>
+
+    <div class="section-title" style="margin-top:14px">Занятый ПК</div>
+    <div class="hint">Цвет фона занятого места.</div>
+    <div class="color-row">
+      <div class="color-item">
+        <label>Фон</label>
+        <input type="color" id="seatBusy" value="#330000">
+      </div>
+    </div>
+
+    <div class="seat-preview-row">
+      <div class="seat-demo" id="seatBusyDemo">Занято</div>
+    </div>
+
+    <div class="save-row" style="margin-top:16px">
+      <button id="saveSeats" class="btn-save">Сохранить</button>
+      <span id="seatsMsg" class="msg"></span>
+      <button id="resetSeats" class="btn-reset">Сбросить</button>
+    </div>
+  </div>
+
+  <script src="poput.js"></script>
+</body>
+</html>

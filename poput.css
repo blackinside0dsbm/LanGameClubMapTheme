@@ -1,0 +1,264 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #171717;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  width: 340px;
+  min-height: 400px;
+  padding-bottom: 14px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px 10px;
+  border-bottom: 1px solid #2a2a2a;
+}
+.logo { font-size: 15px; font-weight: bold; }
+.red { color: #e03030; }
+.white { color: #fff; }
+.gray { color: #777; font-weight: normal; font-size: 12px; }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #2a2a2a;
+  background: #111;
+}
+.tab {
+  flex: 1;
+  padding: 7px 2px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #777;
+  cursor: pointer;
+  font-size: 11px;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.tab.active { color: #e03030; border-bottom: 2px solid #e03030; }
+.tab:hover:not(.active) { color: #ccc; }
+
+/* Tab content */
+.tab-content { display: none; padding: 12px 14px; }
+.tab-content.active { display: block; }
+
+/* Typography */
+.section-title {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.hint { font-size: 11px; color: #555; margin-bottom: 8px; line-height: 1.4; }
+
+/* Radio groups */
+.radio-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 4px; }
+.radio-group label { font-size: 12px; color: #ccc; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.radio-group.horiz { flex-direction: row; gap: 14px; }
+input[type=radio] { accent-color: #e03030; }
+
+/* Color row */
+.color-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 4px; }
+.color-item { display: flex; flex-direction: column; gap: 4px; }
+.color-item label { font-size: 11px; color: #888; }
+.color-item.wide { flex: 1; }
+input[type=color] {
+  width: 44px; height: 28px;
+  border: 1px solid #333; border-radius: 4px;
+  background: none; cursor: pointer; padding: 1px;
+}
+
+/* Slider */
+.slider-row { display: flex; align-items: center; gap: 8px; }
+.slider { flex: 1; accent-color: #e03030; cursor: pointer; }
+.slider-val { font-size: 11px; color: #aaa; min-width: 32px; }
+
+/* Text input */
+.text-input {
+  width: 100%;
+  background: #222;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 8px;
+  outline: none;
+  margin-bottom: 4px;
+}
+.text-input:focus { border-color: #e03030; }
+
+/* Top bar preview */
+.top-preview {
+  width: 100%;
+  background: #222;
+  border-radius: 4px;
+  margin-top: 10px;
+  overflow: hidden;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #333;
+  position: relative;
+}
+#topPreviewText {
+  font-size: 12px;
+  padding: 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: absolute;
+  width: 100%;
+}
+
+/* Banner list */
+.banner-list { max-height: 110px; overflow-y: auto; margin-bottom: 8px; }
+.banner-item {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 6px; background: #222;
+  border-radius: 4px; margin-bottom: 4px; font-size: 11px;
+}
+.banner-item .url { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#ccc; }
+.btn-del { background:transparent; border:none; color:#e03030; cursor:pointer; font-size:16px; line-height:1; padding:0 2px; }
+
+/* Add row */
+.add-row { display: flex; gap: 6px; }
+.add-row input {
+  flex: 1; background: #222; border: 1px solid #333;
+  border-radius: 4px; color: #fff; font-size: 12px;
+  padding: 5px 8px; outline: none;
+}
+.add-row input:focus { border-color: #e03030; }
+.btn-add {
+  background: #e03030; border: none; color: #fff;
+  border-radius: 4px; padding: 5px 12px;
+  font-size: 18px; cursor: pointer; line-height: 1;
+}
+.btn-add:hover { background: #c02020; }
+
+/* Number input */
+.num-input {
+  background: #222; border: 1px solid #333; border-radius: 4px;
+  color: #fff; font-size: 13px; padding: 5px 8px;
+  outline: none; width: 80px;
+}
+.num-input:focus { border-color: #e03030; }
+
+/* Two-col layout */
+.two-col { display: flex; gap: 14px; }
+.two-col > div { flex: 1; }
+
+/* Save row */
+.save-row { display: flex; align-items: center; gap: 10px; }
+.btn-save {
+  background: #e03030; border: none; color: #fff;
+  border-radius: 4px; padding: 7px 18px;
+  font-size: 13px; cursor: pointer; font-weight: bold;
+}
+.btn-save:hover { background: #c02020; }
+.msg { font-size: 12px; color: #4caf50; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+/* ===== Загрузка файлов ===== */
+.add-block { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+
+.btn-upload-list {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; cursor: pointer;
+  background: #252525; border: 1px dashed #444; border-radius: 4px;
+  color: #aaa; font-size: 12px; padding: 6px 10px;
+  transition: border-color 0.2s, color 0.2s;
+  user-select: none;
+}
+.btn-upload-list:hover { border-color: #e03030; color: #fff; }
+
+/* Превью в списке */
+.banner-thumb {
+  width: 40px; height: 24px;
+  object-fit: cover; border-radius: 3px;
+  border: 1px solid #333; flex-shrink: 0;
+  background: #111;
+}
+
+/* Одиночный пикер фона */
+.single-picker { width: 100%; }
+
+.single-preview {
+  display: flex; align-items: center; gap: 8px;
+  background: #222; border-radius: 4px;
+  padding: 6px 8px; border: 1px solid #333;
+}
+.single-preview img {
+  width: 60px; height: 36px;
+  object-fit: cover; border-radius: 3px; border: 1px solid #444;
+}
+.btn-clear-img {
+  margin-left: auto; background: transparent; border: none;
+  color: #e03030; cursor: pointer; font-size: 16px; line-height: 1;
+}
+
+.picker-empty { display: flex; flex-direction: column; gap: 6px; }
+.pick-or { font-size: 11px; color: #555; text-align: center; }
+
+.btn-upload {
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; background: #252525; border: 1px dashed #444;
+  border-radius: 4px; color: #aaa; font-size: 12px; padding: 6px 10px;
+  transition: border-color 0.2s, color 0.2s; user-select: none;
+}
+.btn-upload:hover { border-color: #e03030; color: #fff; }
+
+/* ===== Превью-экран для верхней строки ===== */
+#topPreviewScreen {
+  position: relative;
+  width: 312px;
+  height: 175px;
+  background: linear-gradient(135deg, #100038, #000, #5b0000);
+  border-radius: 4px;
+  border: 1px solid #333;
+  overflow: hidden;
+  margin-top: 6px;
+}
+/* Старый .top-preview больше не нужен, но оставим на случай */
+.top-preview { display: none; }
+
+/* ===== Превью мест ===== */
+.seat-preview-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.seat-demo {
+  width: 80px;
+  height: 48px;
+  border-radius: 6px;
+  border: 2px solid #616161;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+  background: #298f21;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+  border-radius: 4px;
+  padding: 7px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.btn-reset:hover { border-color: #888; color: #ccc; }

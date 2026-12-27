@@ -1,0 +1,38 @@
+{
+    "content_scripts": [
+        {
+            "matches": ["https://mapclub.langame.ru/*"],
+            "js": ["jquery.js", "storage_bridge.js", "second.js"],
+            "css": ["second.css"],
+            "run_at": "document_end"
+        },
+        {
+            "matches": ["https://mapclub.langame.ru/*"],
+            "js": ["setting.js"],
+            "run_at": "document_end"
+        },
+        {
+            "matches": ["https://*.mapclub.langame.ru/"],
+            "js": ["snow.js"],
+            "css": ["snow.css"],
+            "run_at": "document_end"
+        },
+        {
+            "matches": ["https://*.mapclub.langame.ru/"],
+            "js": ["setting.js"],
+            "run_at": "document_end"
+        }
+    ],
+    "name": "LanGame Theme",
+    "description": "Настройка внешнего вида карты клуба LanGame: фон, строки, баннеры и цвета мест.",
+    "version": "1.1",
+    "manifest_version": 3,
+    "icons": {
+        "128": "icons/128.png"
+    },
+    "action": {
+        "default_popup": "poput.html"
+    },
+    "permissions": ["scripting", "activeTab", "storage"],
+    "background": {}
+}
